@@ -44,9 +44,10 @@ class MissingEpisodes:
 
         for show in self.all_series:
             for season in show["seasons"]:
-                if season["seasonNumber"] != 0:
-                    if season["statistics"]["percentOfEpisodes"] != 100.0:
-                        self.search_missing(show, season)
+                season_number = season["seasonNumber"]
+                percent_complete = season["statistics"]["percentOfEpisodes"]
+                if season_number != 0 and percent_complete != 100.0:
+                    self.search_missing(show, season)
 
 
 if __name__ == "__main__":
